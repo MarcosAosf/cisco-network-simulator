@@ -1,16 +1,45 @@
-# React + Vite
+# Cisco Network Simulator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Pratique comandos do Cisco IOS em um terminal simulado no navegador. Escolha um laboratório, consulte a topologia e acompanhe os objetivos conforme configura os dispositivos.
 
-Currently, two official plugins are available:
+**[Abrir o simulador em português](https://marcosaosf.github.io/cisco-network-simulator/)**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Escolha um laboratório
 
-## React Compiler
+| Laboratório | O que você vai praticar |
+| --- | --- |
+| VLANs | Separar dados e voz nas VLANs 10 e 20, configurar portas de acesso, Port Security e trunk 802.1Q. |
+| Wireless | Ativar interfaces de rádio e configurar uma rede com WPA2-PSK. |
+| VoIP | Configurar a VLAN de voz e a confiança de QoS para um telefone IP. |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Primeiro exercício
 
-## Expanding the ESLint configuration
+No laboratório de VLANs, digite um comando por vez no terminal do switch.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```text
+enable
+configure terminal
+vlan 10
+name Sales
+```
+
+Você acabou de criar a VLAN 10 e dar a ela o nome Sales. Confira a configuração do dispositivo e use o guia de comandos para criar a VLAN 20 com o nome Voice. Acompanhe o progresso no painel de objetivos.
+
+O terminal simula um conjunto de comandos para os exercícios. Reiniciar o laboratório apaga o progresso do cenário.
+
+## Executar localmente
+
+Com Git, Node.js e npm instalados, execute os comandos abaixo e abra o endereço local exibido pelo Vite.
+
+```sh
+git clone https://github.com/MarcosAosf/cisco-network-simulator.git
+cd cisco-network-simulator
+npm ci
+npm run dev
+```
+
+Use `npm run lint` para verificar o código e `npm run build` para gerar a versão de produção em `dist/`.
+
+## Relatar um problema
+
+[Abra uma issue](https://github.com/MarcosAosf/cisco-network-simulator/issues/new) com o laboratório escolhido, a sequência de comandos, o resultado esperado e o que apareceu no terminal. Use apenas dados fictícios.
